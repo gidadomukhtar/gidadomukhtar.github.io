@@ -1,0 +1,18 @@
+{
+  "publications": [
+    {
+      "id": "building-modern-web-apis-aspnetcore-10",
+      "title": "Building Modern Web APIs with ASP.NET Core 10",
+      "subtitle": "A Practical Guide to C#, Architecture, Data, Security, Testing and Deployment",
+      "type": "Book",
+      "description": "A practical handbook covering HTTP API design, C# service design, Entity Framework Core, SQL Server, validation, security, testing, performance and deployment. The first edition has been drafted and is being prepared for technical review before public release.",
+      "status": "Draft edition",
+      "edition": "First edition · December 2026",
+      "date": "2026-12-27",
+      "cover": "",
+      "readerUrl": "",
+      "repoUrl": "",
+      "contents": "13 chapters covering API fundamentals, solution setup, contracts, maintainable C#, persistence, validation, security, testing, reliability, deployment, a TaskFlow implementation blueprint, production readiness and exercises."
+    }
+  ]
+}
