@@ -1,39 +1,114 @@
-# Decap CMS configuration: lets you publish posts from /admin without writing code.
-# Changes are saved as commits to posts.json in this repo.
-
 site_url: "https://gidadomukhta.me"
 display_url: "https://gidadomukhta.me"
 
 backend:
   name: turbo-github
   turbo_site_id: 24016276-1600-4154-9662-f32dac95b2b9
-  
 
-media_folder: "images/blog"
-public_folder: "/images/blog"
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
 
 collections:
   - name: "blog"
-    label: "Blog"
+    label: "Writing"
     files:
       - name: "posts"
-        label: "Posts"
+        label: "Articles"
         file: "posts.json"
         format: "json"
         fields:
-          - label: "Posts"
+          - label: "Articles"
             name: "posts"
             widget: "list"
-            label_singular: "Post"
+            label_singular: "Article"
             summary: "{{fields.title}}"
             fields:
-              - { label: "ID (lowercase, no spaces)", name: "id", widget: "string", hint: "Example: my-new-post" }
+              - { label: "ID (lowercase, no spaces)", name: "id", widget: "string" }
               - { label: "Title", name: "title", widget: "string" }
-              - { label: "Category", name: "category", widget: "select", options: [".NET and C#", "AI", "Open Source", "Company Update", "Learning"] }
+              - { label: "Category", name: "category", widget: "select", options: [".NET and C#", "ASP.NET Core", "Software Architecture", "AI Engineering", "Azure & Cloud", "Open Source", "Developer Tools", "Security", "Community", "Learning"] }
               - { label: "Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
               - { label: "Short summary", name: "excerpt", widget: "text" }
-              - { label: "Full post", name: "body", widget: "text", required: false, hint: "Blank line between paragraphs. Start a line with ## for a heading, ### for a subheading, or - for bullets." }
-              - { label: "Link (optional)", name: "link", widget: "string", required: false, hint: "Used for posts hosted elsewhere, such as LinkedIn or GitHub." }
-              - { label: "Link text (optional)", name: "linkLabel", widget: "string", required: false }
-              - { label: "Install link (side panel)", name: "installUrl", widget: "string", required: false, hint: "Marketplace or store link. Shown as a sticky button." }
-              - { label: "Source link (end of post)", name: "repoUrl", widget: "string", required: false, hint: "GitHub or source-code link. Shown at the end of the post." }
+              - { label: "Full article", name: "body", widget: "text", required: false, hint: "Use blank lines between paragraphs, ## for headings, - for bullets and fenced code blocks." }
+              - { label: "External article link", name: "link", widget: "string", required: false }
+              - { label: "Link text", name: "linkLabel", widget: "string", required: false }
+              - { label: "Related resource URL", name: "installUrl", widget: "string", required: false }
+              - { label: "Source code URL", name: "repoUrl", widget: "string", required: false }
+
+  - name: "projects"
+    label: "Projects & Open Source"
+    files:
+      - name: "projects"
+        label: "Project catalogue"
+        file: "projects.json"
+        format: "json"
+        fields:
+          - label: "Projects"
+            name: "projects"
+            widget: "list"
+            label_singular: "Project"
+            summary: "{{fields.name}} — {{fields.status}}"
+            fields:
+              - { label: "ID", name: "id", widget: "string" }
+              - { label: "Name", name: "name", widget: "string" }
+              - { label: "Short description", name: "description", widget: "text" }
+              - { label: "Type", name: "type", widget: "select", options: ["Project", "Open Source", "Experiment"] }
+              - { label: "Status", name: "status", widget: "select", options: ["In development", "Prototype", "Maintained", "Published", "Archived", "Exploration"] }
+              - { label: "Technologies", name: "technologies", widget: "string", required: false }
+              - { label: "Problem / context", name: "problem", widget: "text", required: false }
+              - { label: "My contribution", name: "contribution", widget: "text", required: false }
+              - { label: "Engineering notes", name: "details", widget: "text", required: false }
+              - { label: "Repository URL", name: "repoUrl", widget: "string", required: false }
+              - { label: "Live demo URL", name: "demoUrl", widget: "string", required: false }
+              - { label: "Featured on homepage", name: "featured", widget: "boolean", default: false }
+
+  - name: "publications"
+    label: "Books & Publications"
+    files:
+      - name: "publications"
+        label: "Publication catalogue"
+        file: "publications.json"
+        format: "json"
+        fields:
+          - label: "Publications"
+            name: "publications"
+            widget: "list"
+            label_singular: "Publication"
+            summary: "{{fields.title}} — {{fields.status}}"
+            fields:
+              - { label: "ID", name: "id", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Subtitle", name: "subtitle", widget: "string", required: false }
+              - { label: "Format", name: "type", widget: "select", options: ["Book", "Technical Guide", "Research Note", "Series"] }
+              - { label: "Description", name: "description", widget: "text" }
+              - { label: "Status", name: "status", widget: "select", options: ["Draft edition", "In technical review", "Coming soon", "Published", "Archived"] }
+              - { label: "Edition", name: "edition", widget: "string", required: false }
+              - { label: "Publication date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, required: false }
+              - { label: "Cover image", name: "cover", widget: "image", required: false }
+              - { label: "PDF / reader URL", name: "readerUrl", widget: "string", required: false }
+              - { label: "Source repository URL", name: "repoUrl", widget: "string", required: false }
+              - { label: "Contents / notes", name: "contents", widget: "text", required: false }
+
+  - name: "community"
+    label: "Community & Events"
+    files:
+      - name: "events"
+        label: "Events and activities"
+        file: "events.json"
+        format: "json"
+        fields:
+          - label: "Events"
+            name: "events"
+            widget: "list"
+            label_singular: "Event"
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "ID", name: "id", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Organisation / programme", name: "organisation", widget: "string", required: false }
+              - { label: "Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
+              - { label: "Format", name: "format", widget: "select", options: ["In person", "Online", "Hybrid", "Community activity"] }
+              - { label: "Description", name: "description", widget: "text" }
+              - { label: "Topics", name: "topics", widget: "string", required: false }
+              - { label: "Recording / event link", name: "eventUrl", widget: "string", required: false }
+              - { label: "Photos / evidence link", name: "evidenceUrl", widget: "string", required: false }
+              - { label: "Featured", name: "featured", widget: "boolean", default: false }
