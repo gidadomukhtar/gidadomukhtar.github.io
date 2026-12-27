@@ -97,7 +97,7 @@
   const eventGrid=$("#event-grid");
   if(eventGrid)safeJson("events.json").then(data=>{
     eventGrid.textContent="";const events=(data.events||[]).slice().sort((a,b)=>(b.date||"").localeCompare(a.date||""));
-    if(!events.length){eventGrid.append(make("p","muted","Events and activities will be added here as they take place."));return;}
+    if(!events.length){const section=eventGrid.closest("#community-events");if(section)section.hidden=true;return;}
     events.forEach(e=>{const c=make("article","card event-card");c.append(make("span","badge",e.format||"Community activity"));c.append(make("h3","",e.title));c.append(make("p","meta",[dateText(e.date),e.organisation].filter(Boolean).join(" · ")));c.append(make("p","",e.description||""));if(e.topics)c.append(make("p","tag","Topics: "+e.topics));const actions=make("div","card-actions");link(actions,"Event / recording ↗",e.eventUrl);link(actions,"Photos / evidence ↗",e.evidenceUrl);if(actions.childNodes.length)c.append(actions);eventGrid.append(c);});
   }).catch(()=>{eventGrid.textContent="";const e=$("#event-error");if(e)e.hidden=false;});
 
