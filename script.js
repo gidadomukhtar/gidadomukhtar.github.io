@@ -48,9 +48,51 @@
   const pubGrid=$("#publication-grid");
   if(pubGrid)safeJson("publications.json").then(data=>{
     pubGrid.textContent="";const items=(data.publications||[]).slice().sort((a,b)=>(b.date||"").localeCompare(a.date||""));
-    if(!items.length){pubGrid.append(make("p","muted","New publications will be listed here."));return;}
-    items.forEach(p=>{const c=make("article","card publication-card");if(p.cover){const img=make("img","publication-cover");img.src=p.cover;img.alt="Cover of "+p.title;img.loading="lazy";c.append(img);}c.append(make("span","badge",p.type||"Publication"));c.append(make("h3","",p.title));if(p.subtitle)c.append(make("p","tag",p.subtitle));c.append(make("p","status-label",p.status||""));c.append(make("p","",p.description||""));if(p.edition)c.append(make("p","meta",p.edition));if(p.contents){const d=make("details","publication-details");d.append(make("summary","","Contents and notes"));d.append(make("p","",p.contents));c.append(d);}const actions=make("div","card-actions");link(actions,"Read / view edition ↗",p.readerUrl);link(actions,"Source files ↗",p.repoUrl);if(actions.childNodes.length)c.append(actions);pubGrid.append(c);});
+    if(!items.length){pubGrid.append(make("p","muted","No publications are currently listed."));return;}
+    items.forEach(p=>{
+      const c=make("article","card publication-card");
+      if(p.cover){const img=make("img","publication-cover");img.src=p.cover;img.alt="Cover of "+p.title;img.loading="lazy";c.append(img);}
+      c.append(make("span","badge",p.type||"Publication"));c.append(make("h3","",p.title));
+      if(p.subtitle)c.append(make("p","tag",p.subtitle));
+      if(p.status)c.append(make("p","status-label",p.status));
+      if(p.description)c.append(make("p","",p.description));
+      if(p.edition)c.append(make("p","meta",p.edition));
+      if(p.contents){const d=make("details","publication-details");d.append(make("summary","","Contents"));d.append(make("p","",p.contents));c.append(d);}
+      const actions=make("div","publication-actions");
+      const fileUrl=p.pdfFile||p.downloadUrl||"";
+      const readUrl=p.readerUrl||p.pdfFile||"";
+      if(readUrl){const a=make("a","btn btn-outline","Read online");a.href="read.html?id="+encodeURIComponent(p.id);actions.append(a);}
+      if(fileUrl){const a=make("a","btn","Download PDF");a.href=fileUrl;a.target="_blank";a.rel="noopener noreferrer";a.addEventListener("click",()=>trackPublicationEvent("publication_download",p));actions.append(a);}
+      if(p.repoUrl)link(actions,"Source files ↗",p.repoUrl);
+      if(actions.childNodes.length)c.append(actions);
+      pubGrid.append(c);
+    });
   }).catch(()=>{pubGrid.textContent="";const e=$("#publication-error");if(e)e.hidden=false;});
+
+  function trackPublicationEvent(eventName,publication){
+    const payload={event:eventName,publication_id:publication.id,publication_title:publication.title};
+    window.dataLayer=window.dataLayer||[];window.dataLayer.push(payload);
+    if(typeof window.gtag==="function")window.gtag("event",eventName,{publication_id:publication.id,publication_title:publication.title});
+    window.dispatchEvent(new CustomEvent("publication-analytics",{detail:payload}));
+  }
+
+  const reader=$("#publication-reader");
+  if(reader){
+    const id=new URLSearchParams(location.search).get("id");
+    safeJson("publications.json").then(data=>{
+      const p=(data.publications||[]).find(x=>x.id===id);
+      const message=$("#reader-message"),title=$("#reader-title"),meta=$("#reader-meta"),frame=$("#reader-frame"),download=$("#reader-download");
+      if(!p){title.textContent="Publication not found";message.textContent="This publication could not be found.";return;}
+      document.title=(p.title||"Read publication")+" | Gidado Mukhtar";
+      title.textContent=p.title||"";meta.textContent=[p.subtitle,p.edition].filter(Boolean).join(" · ");
+      const source=p.readerUrl||p.pdfFile||"";
+      if(source){frame.src=source;frame.hidden=false;message.hidden=true;trackPublicationEvent("publication_read",p);}
+      else{message.textContent="An online reading edition is not available for this publication yet.";frame.hidden=true;}
+      const fileUrl=p.pdfFile||p.downloadUrl||"";
+      if(fileUrl){download.href=fileUrl;download.hidden=false;download.addEventListener("click",()=>trackPublicationEvent("publication_download",p));}
+      else download.hidden=true;
+    }).catch(()=>{$("#reader-message").textContent="The publication could not be loaded.";});
+  }
 
   const eventGrid=$("#event-grid");
   if(eventGrid)safeJson("events.json").then(data=>{
