@@ -18,12 +18,13 @@
 <p class="meta" id="reader-meta"></p>
 <div class="publication-actions">
 <a class="btn" id="reader-download" href="#" hidden>Download PDF</a>
+<a class="btn btn-outline" id="reader-open" href="#" target="_blank" rel="noopener noreferrer" hidden>Open reading edition in a new tab</a>
 <a class="btn btn-outline" href="publications.html">Back to publications</a>
 </div>
 </header>
 <p id="reader-message" class="muted">Loading the reading edition…</p>
 <div class="publication-reader-wrap">
-<iframe id="reader-frame" class="publication-reader" title="Publication reader" hidden></iframe>
+<iframe id="reader-frame" class="publication-reader" title="Publication reader" loading="eager" referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
 </div>
 </main>
 <footer class="site-footer">© <span id="current-year">2026</span> Gidado Mukhtar Balangoggo</footer>
