@@ -1,0 +1,74 @@
+{
+  "projects": [
+    {
+      "id": "errorcopy",
+      "name": "ErrorCopy: AI Error Explainer",
+      "description": "A VS Code extension exploring how AI assistance can help developers understand programming errors and identify useful next steps.",
+      "type": "Project",
+      "status": "Prototype",
+      "technologies": "Visual Studio Code, TypeScript, AI assistants",
+      "problem": "Compiler and runtime errors can be difficult to interpret, especially when a developer is still learning an unfamiliar tool or framework.",
+      "contribution": "Product concept and extension development.",
+      "details": "This project is being explored as a developer tool. Add the public repository and release links when they are ready.",
+      "repoUrl": "",
+      "demoUrl": "",
+      "featured": true
+    },
+    {
+      "id": "ledgermind",
+      "name": "LedgerMind",
+      "description": "An SME expense-tracking capstone project developed through the 3MTT NextGen programme, with AI-assisted features.",
+      "type": "Project",
+      "status": "Prototype",
+      "technologies": "C#, .NET 9, SQL Server, AI",
+      "problem": "Small businesses need a clearer way to record and understand day-to-day expenses.",
+      "contribution": "Capstone project development.",
+      "details": "A learning and product-development effort. Feature availability should be checked against the current implementation.",
+      "repoUrl": "",
+      "demoUrl": "",
+      "featured": true
+    },
+    {
+      "id": "campuslink",
+      "name": "CampusLink",
+      "description": "A campus-focused platform concept for student resources, lost-and-found listings and opportunities.",
+      "type": "Project",
+      "status": "In development",
+      "technologies": "C#, ASP.NET Core, Blazor, EF Core, SQLite",
+      "problem": "Campus information and useful student resources can be scattered across disconnected channels.",
+      "contribution": "Product design and software development.",
+      "details": "Planned capabilities include a campus hub, lost-and-found listings and opportunity discovery.",
+      "repoUrl": "",
+      "demoUrl": "",
+      "featured": true
+    },
+    {
+      "id": "trustchain",
+      "name": "TrustChain",
+      "description": "A document-verification concept exploring hashes, QR codes and AI-assisted trust checks.",
+      "type": "Experiment",
+      "status": "Exploration",
+      "technologies": "C#, .NET, cryptographic hashing, QR codes, AI",
+      "problem": "Organisations and individuals need ways to check whether digital documents have been altered or can be trusted.",
+      "contribution": "Concept exploration and technical planning.",
+      "details": "This entry describes an exploration, not a deployed verification service.",
+      "repoUrl": "",
+      "demoUrl": "",
+      "featured": false
+    },
+    {
+      "id": "smartstudy",
+      "name": "SmartStudy",
+      "description": "A student productivity concept for organising study tasks and learning activities.",
+      "type": "Experiment",
+      "status": "Exploration",
+      "technologies": "C#, .NET, Blazor",
+      "problem": "Students often manage coursework, revision and personal learning across separate tools.",
+      "contribution": "Product concept and application planning.",
+      "details": "The scope and implementation may evolve as the project develops.",
+      "repoUrl": "",
+      "demoUrl": "",
+      "featured": false
+    }
+  ]
+}
