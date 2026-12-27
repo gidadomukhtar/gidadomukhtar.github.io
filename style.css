@@ -677,3 +677,36 @@ h2 {
         grid-template-columns: 1fr;
     }
 }
+
+/* Expanded publication, project and community sections */
+.eyebrow{color:#FDC500;text-transform:uppercase;letter-spacing:.13em;font-size:.78rem;font-weight:700;margin-bottom:12px}
+.hero-copy{max-width:760px;margin:0 auto 18px;color:#D4D9E4;font-size:1.1rem;line-height:1.8}
+.hero-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.left-heading{text-align:left;margin-bottom:14px}
+.profile-info .left-heading{color:#FDC500;font-size:1.9rem}
+.section-heading-row{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:24px}
+.section-heading-row h2{margin-bottom:0}
+.text-link{color:#FDC500;font-weight:700;text-decoration:none}
+.text-link:hover{text-decoration:underline}
+.section-intro{max-width:760px;margin:0 auto 28px;color:#C1C8D5;text-align:center}
+.feature-panel,.community-feature{padding:30px;border:1px solid #34415F;border-left:4px solid #FDC500;border-radius:12px;background:linear-gradient(135deg,#1C2541,#15203B)}
+.feature-panel{display:flex;justify-content:space-between;align-items:center;gap:28px}
+.feature-panel h3{color:#fff;font-size:1.45rem;margin:12px 0}
+.feature-panel p,.community-feature p{max-width:760px;line-height:1.8;color:#D1D6E0}
+.publication-intro{margin-bottom:28px}
+.publication-intro p{color:#C1C8D5}
+.status-label{display:inline-block;color:#FDC500!important;font-size:.88rem;font-weight:700}
+.tag{color:#B0B0B0;font-size:.9rem}
+.card h4{color:#FDC500;margin:16px 0 6px}
+.card-actions{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px}
+.project-details,.publication-details{margin-top:12px;color:#D1D6E0}
+.project-details summary,.publication-details summary{color:#FDC500;cursor:pointer;font-weight:700}
+.project-details p,.publication-details p{margin-top:10px}
+.publication-cover{width:100%;max-height:260px;object-fit:contain;object-position:left center;margin-bottom:12px;border-radius:6px}
+.section-subheading{margin-top:52px}
+.muted{color:#B0B0B0}
+.post-body pre{overflow-x:auto;padding:20px;margin:20px 0 28px;border:1px solid #34415F;border-radius:8px;background:#101827;font-size:.92rem;line-height:1.65}
+.post-body pre code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.post-body h2{margin-top:42px}
+.post-body h3{margin-top:30px}
+@media(max-width:700px){.section-heading-row,.feature-panel{align-items:flex-start;flex-direction:column}.section-heading-row{gap:10px}.feature-panel{padding:22px}.hero-copy{font-size:1rem}}
