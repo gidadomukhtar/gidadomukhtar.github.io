@@ -83,7 +83,7 @@ collections:
               - { label: "Status", name: "status", widget: "select", options: ["Draft edition", "In technical review", "Coming soon", "Published", "Archived"] }
               - { label: "Edition", name: "edition", widget: "string", required: false }
               - { label: "Publication date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false, required: false }
-              - { label: "Cover image", name: "cover", widget: "image", required: false }
+              - { label: "Cover image", name: "cover", widget: "image", required: false, media_folder: "publications/covers", public_folder: "/publications/covers" }
               - { label: "PDF file (upload)", name: "pdfFile", widget: "file", required: false, media_folder: "publications/files", public_folder: "/publications/files", hint: "Upload the final PDF edition here. It will be stored in the website repository." }
               - { label: "Direct download URL (optional)", name: "downloadUrl", widget: "string", required: false, hint: "Use this for a hosted PDF link if the file is stored outside this repository." }
               - { label: "Online reader URL (optional)", name: "readerUrl", widget: "string", required: false, hint: "Optional web-based reading edition. If empty, the uploaded PDF is used in the online reader." }
