@@ -5,8 +5,8 @@ backend:
   name: turbo-github
   turbo_site_id: 24016276-1600-4154-9662-f32dac95b2b9
 
-media_folder: "images/uploads"
-public_folder: "/images/uploads"
+media_folder: "images/blog"
+public_folder: "/images/blog"
 
 collections:
   - name: "blog"
@@ -25,7 +25,7 @@ collections:
             fields:
               - { label: "ID (lowercase, no spaces)", name: "id", widget: "string" }
               - { label: "Title", name: "title", widget: "string" }
-              - { label: "Category", name: "category", widget: "select", options: [".NET and C#", "ASP.NET Core", "Software Architecture", "AI Engineering", "Azure & Cloud", "Open Source", "Developer Tools", "Security", "Community", "Learning"] }
+              - { label: "Category", name: "category", widget: "select", options: [".NET and C#", "AI", "ASP.NET Core", "Software Architecture", "AI Engineering", "Azure & Cloud", "Open Source", "Developer Tools", "Security", "Community", "Learning", "Company Update"] }
               - { label: "Date", name: "date", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
               - { label: "Short summary", name: "excerpt", widget: "text" }
               - { label: "Full article", name: "body", widget: "text", required: false, hint: "Use blank lines between paragraphs, ## for headings, - for bullets and fenced code blocks." }
