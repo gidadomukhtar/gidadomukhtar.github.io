@@ -14,7 +14,7 @@
   document.querySelectorAll("#current-year").forEach(el=>el.textContent=new Date().getFullYear());
 
   const typing=$("#typing");
-  if(typing){const words=["Software Engineer","C# / .NET Developer","Cloud & AI","Open Source Contributor"];let wi=0,ci=0,del=false;const tick=()=>{const w=words[wi];ci+=del?-1:1;typing.textContent=w.slice(0,ci);if(!del&&ci===w.length){del=true;setTimeout(tick,1000);return;}if(del&&ci===0){del=false;wi=(wi+1)%words.length;}setTimeout(tick,del?55:90);};tick();}
+  if(typing){const words=["Software Engineer","Founder, Gid Paragon","C# / .NET Developer","Cloud & AI","Open Source Contributor"];let wi=0,ci=0,del=false;const tick=()=>{const w=words[wi];ci+=del?-1:1;typing.textContent=w.slice(0,ci);if(!del&&ci===w.length){del=true;setTimeout(tick,1000);return;}if(del&&ci===0){del=false;wi=(wi+1)%words.length;}setTimeout(tick,del?55:90);};tick();}
   document.querySelectorAll(".reveal").forEach(el=>el.classList.add("active"));
 
   const homeProjects=$("#home-projects");
@@ -61,8 +61,8 @@
       const actions=make("div","publication-actions");
       const fileUrl=p.pdfFile||p.downloadUrl||"";
       const readUrl=p.readerUrl||p.pdfFile||"";
-      if(readUrl){const a=make("a","btn btn-outline","Read online");a.href="read.html?id="+encodeURIComponent(p.id);actions.append(a);}
-      if(fileUrl){const a=make("a","btn","Download PDF");a.href=fileUrl;a.target="_blank";a.rel="noopener noreferrer";a.addEventListener("click",()=>trackPublicationEvent("publication_download",p));actions.append(a);}
+      if(p.status==="Published"&&readUrl){const a=make("a","btn btn-outline","Read online");a.href="read.html?id="+encodeURIComponent(p.id);actions.append(a);}
+      if(p.status==="Published"&&fileUrl){const a=make("a","btn","Download PDF");a.href=fileUrl;a.download="";a.addEventListener("click",()=>trackPublicationEvent("publication_download",p));actions.append(a);}
       if(p.repoUrl)link(actions,"Source files ↗",p.repoUrl);
       if(actions.childNodes.length)c.append(actions);
       pubGrid.append(c);
@@ -76,20 +76,21 @@
     window.dispatchEvent(new CustomEvent("publication-analytics",{detail:payload}));
   }
 
-  const reader=$("#publication-reader");
+  const reader=$("#reader-frame");
   if(reader){
     const id=new URLSearchParams(location.search).get("id");
     safeJson("publications.json").then(data=>{
       const p=(data.publications||[]).find(x=>x.id===id);
-      const message=$("#reader-message"),title=$("#reader-title"),meta=$("#reader-meta"),frame=$("#reader-frame"),download=$("#reader-download");
+      const message=$("#reader-message"),title=$("#reader-title"),meta=$("#reader-meta"),frame=reader,download=$("#reader-download");
       if(!p){title.textContent="Publication not found";message.textContent="This publication could not be found.";return;}
+      if(p.status!=="Published"){title.textContent=p.title||"Publication";message.textContent="This publication is not available for public reading yet.";frame.hidden=true;download.hidden=true;return;}
       document.title=(p.title||"Read publication")+" | Gidado Mukhtar";
       title.textContent=p.title||"";meta.textContent=[p.subtitle,p.edition].filter(Boolean).join(" · ");
       const source=p.readerUrl||p.pdfFile||"";
       if(source){frame.src=source;frame.hidden=false;message.hidden=true;trackPublicationEvent("publication_read",p);}
       else{message.textContent="An online reading edition is not available for this publication yet.";frame.hidden=true;}
       const fileUrl=p.pdfFile||p.downloadUrl||"";
-      if(fileUrl){download.href=fileUrl;download.hidden=false;download.addEventListener("click",()=>trackPublicationEvent("publication_download",p));}
+      if(fileUrl){download.href=fileUrl;download.download="";download.hidden=false;download.addEventListener("click",()=>trackPublicationEvent("publication_download",p));}
       else download.hidden=true;
     }).catch(()=>{$("#reader-message").textContent="The publication could not be loaded.";});
   }
