@@ -1,18 +1,20 @@
 {
   "publications": [
     {
-      "id": "building-modern-web-apis-aspnetcore-10",
-      "title": "Building Modern Web APIs with ASP.NET Core 10",
+      "downloadUrl": "https://archive.org/compress/building-modern-web-apis-with-asp-net-core-10",
+      "readerUrl": "https://ia601809.us.archive.org/27/items/building-modern-web-apis-with-asp-net-core-10/Building-Modern-Web-APIs-with-ASP-NET-Core-10.pdf",
+      "pdfFile": "/publications/files/building-modern-web-apis-with-asp-net-core-10.pdf",
+      "date": "2026-12-28",
+      "status": "Published",
+      "cover": "/publications/covers/image_1bc79d7f.jpg",
       "subtitle": "A Practical Guide to C#, Architecture, Data, Security, Testing and Deployment",
+      "title": "Building Modern Web APIs with ASP.NET Core 10",
+      "contents": "13 chapters covering API fundamentals, solution setup, contracts, maintainable C#, persistence, validation, security, testing, reliability, deployment, a TaskFlow implementation blueprint, production readiness and exercises.",
       "type": "Book",
+      "id": "building-modern-web-apis-aspnetcore-10",
       "description": "A practical handbook covering HTTP API design, C# service design, Entity Framework Core, SQL Server, validation, security, testing, performance and deployment. The first edition has been drafted and is being prepared for technical review before public release.",
-      "status": "Draft edition",
-      "edition": "First edition · December 2026",
-      "date": "2026-12-27",
-      "cover": "",
-      "readerUrl": "",
       "repoUrl": "",
-      "contents": "13 chapters covering API fundamentals, solution setup, contracts, maintainable C#, persistence, validation, security, testing, reliability, deployment, a TaskFlow implementation blueprint, production readiness and exercises."
+      "edition": "First edition · December 2026"
     }
   ]
 }
